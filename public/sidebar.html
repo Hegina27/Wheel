@@ -1,0 +1,531 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Wheels of Wins | Sidebar</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Rye&display=swap">
+    <link rel="stylesheet" href="sidebar.css">
+</head>
+
+<body>
+
+<!-- THEATRICAL STAGE CURTAIN -->
+<div class="curtain-overlay" id="curtainOverlay" aria-hidden="true">
+    <div class="curtain-panel curtain-left"></div>
+    <div class="curtain-panel curtain-right"></div>
+    <div class="curtain-valance"></div>
+    <div class="curtain-emblem" id="curtainEmblem">
+        <img src="img/logo.png" alt="" class="curtain-logo">
+        <div class="curtain-title">WHEELS<span>OF WINS</span></div>
+        <div class="curtain-subtitle">STEP RIGHT UP!</div>
+    </div>
+</div>
+
+<div class="app" id="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+
+        <button class="collapse-btn" id="collapseBtn" type="button"
+            aria-label="Collapse navigation" aria-expanded="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 5l-7 7 7 7"/>
+            </svg>
+        </button>
+
+        <a href="#home" class="logo">
+    <img src="img/logo.png" alt="Wheels of Wins Logo" class="logo-image">
+    <div class="logo-text">WHEELS<span>OF WINS</span></div>
+        </a>
+
+        <p class="nav-label">MENU</p>
+
+        <ul class="nav">
+            <li>
+                <a href="#home" data-label="Home" data-view="home">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 11l9-8 9 8"/>
+                        <path d="M5 10v10h14V10"/>
+                        <path d="M10 20v-6h4v6"/>
+                    </svg>
+                    <span>HOME</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="#dashboard" data-label="Dashboard" data-view="dashboard">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="9" rx="1"/>
+                        <rect x="14" y="3" width="7" height="5" rx="1"/>
+                        <rect x="14" y="12" width="7" height="9" rx="1"/>
+                        <rect x="3" y="16" width="7" height="5" rx="1"/>
+                    </svg>
+                    <span>LEADERBOARD</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="#about" data-label="About" data-view="about">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M12 11v6"/>
+                        <path d="M12 7.5v.01"/>
+                    </svg>
+                    <span>ABOUT</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="hw-sidebar-status offline" id="sidebarEspStatus" title="Dual ESP32 Hardware Link">
+            <div class="hw-board-row offline" id="sidebarB1Row">
+                <span class="hw-dot" aria-hidden="true"></span>
+                <div class="hw-sidebar-meta">
+                    <strong id="sidebarB1Label">B1 FSR: OFFLINE</strong>
+                    <small>esp32-devkit-1</small>
+                </div>
+            </div>
+            <div class="hw-board-row offline" id="sidebarB2Row">
+                <span class="hw-dot" aria-hidden="true"></span>
+                <div class="hw-sidebar-meta">
+                    <strong id="sidebarB2Label">B2 MOTOR: OFFLINE</strong>
+                    <small>esp32-devkit-2</small>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- HOME -->
+        <section class="view" id="view-home">
+            <p class="eyebrow">THE GAME IS ON!</p>
+
+            <h1>WELCOME TO <span>WHEELS OF WINS!</span></h1>
+
+            <p class="lead">
+                Aim, throw, and test your skills.
+                Take your shot and see if you can become one of our top players.
+            </p>
+
+            <button class="start-btn" id="startGameBtn" type="button">
+                <span class="play">▶</span> START GAME
+            </button>
+
+            <div class="hw-home-badges">
+                <div class="hw-home-pill offline" id="homeEspStatus">
+                    <span class="hw-dot" aria-hidden="true"></span>
+                    <span id="homeEspText">B1 FSR (esp32-devkit-1): CHECKING...</span>
+                </div>
+                <div class="hw-home-pill offline" id="homeMotorStatus">
+                    <span class="hw-dot" aria-hidden="true"></span>
+                    <span id="homeMotorText">B2 MOTOR (esp32-devkit-2): CHECKING...</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- GAME -->
+        <section class="view" id="view-game">
+            <p class="eyebrow">GET READY</p>
+
+            <h1>GAME <span>SECTION</span></h1>
+
+            <p class="player-tag">
+                PLAYER: <b id="gamePlayer"></b>
+            </p>
+
+            <!-- DUAL-BOARD ESP32 LIVE CONNECTION, TELEMETRY & MOTOR CONTROLS -->
+            <div class="hw-telemetry-strip offline" id="gameHwStrip">
+                <div class="hw-strip-top">
+                    <div class="hw-dual-pills">
+                        <div class="hw-conn-pill offline" id="gameB1Pill">
+                            <span class="hw-dot" aria-hidden="true"></span>
+                            <span id="gameEspStatusText">B1 FSR: OFFLINE</span>
+                        </div>
+                        <div class="hw-conn-pill offline" id="gameB2Pill">
+                            <span class="hw-dot" aria-hidden="true"></span>
+                            <span id="gameB2StatusText">B2 MOTOR: OFFLINE</span>
+                        </div>
+                    </div>
+                    <div class="hw-motor-badge">
+                        MOTOR: <strong id="gameMotorState">OFF</strong> · PWM <span id="gameMotorPwm">0</span> · <span id="gameMotorDir">FWD</span>
+                    </div>
+                </div>
+                <div class="hw-controls-row">
+                    <button type="button" class="hw-ctrl-btn start" id="motorStartBtn">▶ START</button>
+                    <button type="button" class="hw-ctrl-btn stop" id="motorStopBtn">■ STOP</button>
+                    <button type="button" class="hw-ctrl-btn reverse" id="motorRevBtn">⇄ REV: OFF</button>
+                    <label class="hw-pwm-wrap" for="motorPwmSlider">
+                        <span>PWM</span>
+                        <input type="range" id="motorPwmSlider" min="0" max="255" step="5" value="150">
+                        <strong id="motorSliderVal">150</strong>
+                    </label>
+                    <button type="button" class="hw-buzz-btn" id="testBuzzerBtn" title="Ping ESP32-2 Buzzer">🔔 BUZZ</button>
+                    <button type="button" class="hw-ctrl-btn reset" id="hwResetBtn" title="Reset Motor & Board 2">↺ RESET</button>
+                </div>
+                <div class="hw-fsr-row">
+                    <div class="hw-fsr-chip" data-zone="1">Z1 <span id="fsrVal1">0</span></div>
+                    <div class="hw-fsr-chip" data-zone="2">Z2 <span id="fsrVal2">0</span></div>
+                    <div class="hw-fsr-chip" data-zone="3">Z3 <span id="fsrVal3">0</span></div>
+                    <div class="hw-fsr-chip" data-zone="4">Z4 <span id="fsrVal4">0</span></div>
+                    <div class="hw-fsr-chip" data-zone="5">Z5 <span id="fsrVal5">0</span></div>
+                </div>
+            </div>
+
+            <!-- INTERACTIVE SPINNING WHEEL & SPEED HUD -->
+            <div class="wheel-stage-container">
+                <div class="speed-hud" id="speedHud">
+                    <div class="speed-badge" id="speedBadge">
+                        <span class="speed-icon">⚡</span>
+                        <span class="speed-text">SPIN SPEED:</span>
+                        <b id="speedValue">1.0x</b>
+                        <span class="speed-bonus" id="speedBonus">(BASE)</span>
+                    </div>
+                    <p class="speed-subtext">Groq AI Dynamic Speed: +10% spin acceleration per target hit!</p>
+                </div>
+
+                <div class="wheel-wrapper">
+                    <div class="wheel-pointer">▼</div>
+                    <div class="interactive-wheel" id="interactiveWheel">
+                        <div class="wheel-spoke spoke-1"><span>1</span></div>
+                        <div class="wheel-spoke spoke-2"><span>2</span></div>
+                        <div class="wheel-spoke spoke-3"><span>3</span></div>
+                        <div class="wheel-spoke spoke-4"><span>4</span></div>
+                        <div class="wheel-spoke spoke-5"><span>5</span></div>
+                        <div class="wheel-center">
+                            <img src="img/logo.png" alt="" class="wheel-center-logo">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-stage">
+
+                <!-- SCOREBOARD -->
+                <div class="scoreboard" id="scoreboard">
+                    <p class="sb-label" id="scoreLabel">TOTAL SCORE</p>
+
+                    <div class="sb-score" id="scoreValue" aria-live="off">0</div>
+
+                    <div class="sb-stats">
+                        <div class="sb-stat">
+                            <small>TOTAL HITS</small>
+                            <strong id="hitsValue">0</strong>
+                        </div>
+
+                        <div class="sb-stat accent">
+                            <small>ACCURACY</small>
+                            <strong id="accuracyValue">—</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TIMER -->
+                <div class="game-timer" id="timer" role="timer">
+                    <span class="gt-label">TIME LEFT</span>
+                    <span class="gt-time" id="timerNum">01:00</span>
+
+                    <div class="gt-bar">
+                        <i id="timerBar"></i>
+                    </div>
+                </div>
+
+                <p class="game-msg" id="gameMsg"></p>
+
+                <!-- PRE-GAME AI PERFORMANCE SCOUT -->
+                <div class="pregame-briefing-card" id="pregameBriefingCard">
+                    <div class="ai-header">
+                        <div class="ai-badge">
+                            <span class="ai-spark">✦</span> PRE-GAME PERFORMANCE SCOUT
+                        </div>
+                        <div class="pregame-tier-tag" id="pregameProjectedTier">TARGET: A-TIER</div>
+                    </div>
+                    <h3 class="pregame-title" id="pregameTargetGoal">Pre-Game Tactical Scout</h3>
+                    <p class="pregame-text" id="pregameTacticalBriefing">Reviewing player telemetry and leaderboard targets...</p>
+                    <div class="pregame-tip-box">
+                        <span class="tip-icon">⚡</span>
+                        <div class="tip-body">
+                            <strong>WHEEL ACCELERATION TACTIC:</strong>
+                            <span id="pregameSpeedStrategy">The wheel spins 10% faster per hit. Score early on Target 4 and 5 before rotation peaks!</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="start-btn" id="gameStartBtn" type="button">
+                    <span class="play">▶</span> START
+                </button>
+
+                <!-- GROQ AI GAME ANALYTICS CARD -->
+                <div class="ai-analytics-card" id="aiGameAnalyticsCard" style="display: none;">
+                    <div class="ai-header">
+                        <div class="ai-badge">
+                            <span class="ai-spark">✦</span> GROQ AI ANALYTICS
+                        </div>
+                        <div class="ai-rating" id="aiRating">S-TIER</div>
+                    </div>
+
+                    <h3 class="ai-title" id="aiTitle">The Velocity Sharpshooter</h3>
+                    <p class="ai-summary" id="aiSummary">Analyzing your game performance...</p>
+
+                    <div class="ai-details-grid">
+                        <div class="ai-detail-box">
+                            <small>⚡ SPEED MASTERY</small>
+                            <p id="aiSpeedAnalysis">-</p>
+                        </div>
+                        <div class="ai-detail-box">
+                            <small>🎯 TARGET PRECISION</small>
+                            <p id="aiAccuracyAnalysis">-</p>
+                        </div>
+                        <div class="ai-detail-box">
+                            <small>⏱️ RHYTHM & PACING</small>
+                            <p id="aiPaceAnalysis">-</p>
+                        </div>
+                    </div>
+
+                    <div class="ai-cols-grid">
+                        <div class="ai-strengths-box">
+                            <h4>KEY STRENGTHS</h4>
+                            <ul id="aiStrengthsList"></ul>
+                        </div>
+
+                        <div class="ai-tips-box">
+                            <h4>AREAS TO IMPROVE</h4>
+                            <ul id="aiImprovementsList"></ul>
+                        </div>
+                    </div>
+
+                    <div class="ai-coach-tip">
+                        <strong>COACH'S TIP:</strong> <span id="aiCoachTip">-</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- DASHBOARD -->
+        <section class="view" id="view-dashboard">
+
+            <p class="eyebrow">YOUR STATS</p>
+
+            <h1>PLAYER <span>DASHBOARD</span></h1>
+
+            <!-- PLAYER STATISTICS -->
+            <div class="cards">
+
+                <div class="card">
+                    <small>TOTAL SCORE</small>
+                    <strong id="statTotalScore">0</strong>
+                </div>
+
+                <div class="card">
+                    <small>GAMES PLAYED</small>
+                    <strong id="statGamesPlayed">0</strong>
+                </div>
+
+                <div class="card">
+                    <small>HIGHEST SCORE</small>
+                    <strong id="statHighestScore">0</strong>
+                </div>
+
+                <div class="card">
+                    <small>AVERAGE SCORE</small>
+                    <strong id="statAverageScore">0</strong>
+                </div>
+
+                <div class="card">
+                    <small>TOTAL HITS</small>
+                    <strong id="statTotalHits">0</strong>
+                </div>
+
+                <div class="card">
+                    <small>ACCURACY</small>
+                    <strong id="statAccuracy">—</strong>
+                </div>
+
+            </div>
+
+            <p class="lb-note" id="statsMessage">
+                Register or play a game to see your statistics.
+            </p>
+
+            <!-- GROQ AI CAREER SCOUT -->
+            <div class="ai-career-card" id="aiCareerCard">
+                <div class="ai-header">
+                    <div class="ai-badge">
+                        <span class="ai-spark">✦</span> GROQ AI CAREER SCOUT
+                    </div>
+                    <div class="ai-career-archetype" id="aiCareerArchetype">ROOKIE CONTENDER</div>
+                </div>
+                <h3 class="ai-career-title" id="aiCareerTitle">Career Scout Analysis</h3>
+                <p class="ai-career-text" id="aiCareerText">Play completed games to unlock your personal Groq AI career assessment and telemetry insights.</p>
+                <div class="ai-coach-focus" id="aiCareerFocusWrap" style="display: none;">
+                    <strong>COACHING FOCUS:</strong> <span id="aiCareerFocus">-</span>
+                </div>
+            </div>
+
+            <!-- LEADERBOARD -->
+            <div class="leaderboard">
+
+                <p class="eyebrow">THE BEST OF THE BEST</p>
+
+                <h2>PLAYER <span>RANKING</span></h2>
+
+                <!-- LEADERBOARD AI PERFORMANCE ANALYZER -->
+                <div class="leaderboard-ai-card" id="lbAiCard">
+                    <div class="ai-header">
+                        <div class="ai-badge">
+                            <span class="ai-spark">✦</span> LEADERBOARD PERFORMANCE ANALYZER
+                        </div>
+                        <div class="lb-diff-badge" id="lbDifficultyBadge">DIFFICULTY: EVALUATING...</div>
+                    </div>
+                    <h3 class="lb-ai-title" id="lbAiTitle">Leaderboard Telemetry & Competitive Spread</h3>
+                    <p class="lb-ai-summary" id="lbAiSummary">Analyzing top player scoring spread and podium cutoffs...</p>
+                    <div class="lb-metrics-grid">
+                        <div class="lb-metric-box">
+                            <small>🏆 PODIUM THRESHOLD</small>
+                            <strong id="lbPodiumScore">— PTS</strong>
+                            <span>Score required for Top 3</span>
+                        </div>
+                        <div class="lb-metric-box">
+                            <small>⚡ BENCHMARK SPREAD</small>
+                            <strong id="lbTierSpread">—</strong>
+                            <span>Player tier distribution</span>
+                        </div>
+                        <div class="lb-metric-box wide">
+                            <small>🎯 AI CLIMBING ADVICE</small>
+                            <p id="lbClimbingTip">Analyzing tactics...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LEADERBOARD AI PROMPT ORACLE (WHEEL-ONLY RESTRICTED) -->
+                <div class="lb-prompt-card" id="lbPromptCard">
+                    <div class="ai-header">
+                        <div class="ai-badge">
+                            <span class="ai-spark">✦</span> LEADERBOARD AI ORACLE
+                        </div>
+                        <span class="oracle-tag">WHEEL GAME DATA ONLY</span>
+                    </div>
+
+                    <p class="lb-prompt-lead">
+                        Magtanong tungkol sa scores, rankings, o game rules (bawal off-topic):
+                    </p>
+
+                    <div class="prompt-chips">
+                        <button type="button" class="prompt-chip" data-q="Sino ang may pinakamataas na score?">🏆 Sino ang #1?</button>
+                        <button type="button" class="prompt-chip" data-q="Sino-sino ang nasa Top 3 podium?">🥇 Top 3 Podium</button>
+                        <button type="button" class="prompt-chip" data-q="Ilang points ang kailangan para maging S-Tier?">⚡ S-Tier Puntos</button>
+                        <button type="button" class="prompt-chip" data-q="Paano gumagana ang 10% speed increase kada hit?">🎡 Wheel Speed Rule</button>
+                    </div>
+
+                    <form class="prompt-form" id="lbPromptForm">
+                        <div class="prompt-input-row">
+                            <input
+                                type="text"
+                                id="lbPromptInput"
+                                class="prompt-input"
+                                placeholder="Hal: Sino ang pinaka mataas na score?..."
+                                maxlength="120"
+                                autocomplete="off"
+                            >
+                            <button type="submit" class="prompt-submit-btn" id="lbPromptSubmitBtn">
+                                <span>ITANONG</span>
+                                <span class="btn-icon">➔</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="oracle-response-box" id="lbOracleResponse" style="display: none;">
+                        <div class="oracle-header">
+                            <span class="oracle-dot">●</span>
+                            <strong>ORACLE RESPONSE</strong>
+                        </div>
+                        <p class="oracle-text" id="lbOracleText"></p>
+                    </div>
+                </div>
+
+                <table class="lb-table">
+                    <thead>
+                        <tr>
+                            <th>RANK</th>
+                            <th>PLAYER</th>
+                            <th>TIER</th>
+                            <th>SCORE</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="leaderboardBody"></tbody>
+                </table>
+
+                <p class="lb-note" id="leaderboardNote">
+                    Best score per player from completed games, highest first.
+                </p>
+
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="view" id="view-about">
+            <p class="eyebrow">THE HOUSE</p>
+
+            <h1>ABOUT <span>THE GAME</span></h1>
+
+            <p class="lead">
+                Wheels of Wins is a game of skill and precision.
+                Every throw is an opportunity to score points and climb
+                the leaderboard.
+            </p>
+        </section>
+
+    </main>
+</div>
+
+<!-- REGISTRATION MODAL -->
+<div class="modal" id="nameModal" role="dialog"
+    aria-modal="true" aria-labelledby="nameTitle">
+
+    <div class="modal-box">
+
+        <button class="modal-close" id="modalClose"
+            type="button" aria-label="Close">&times;</button>
+
+        <h2 id="nameTitle">ENTER YOUR NAME</h2>
+
+        <p>Register as a player to enter the game.</p>
+
+        <div id="nameForm">
+
+            <label for="playerName">Player Name</label>
+
+            <input
+                type="text"
+                id="playerName"
+                maxlength="40"
+                placeholder="Enter your name"
+                autocomplete="off"
+            >
+
+            <p class="form-error" id="nameError" role="alert"></p>
+
+            <button type="button" class="start-btn" id="continueBtn">
+                CONTINUE
+            </button>
+
+        </div>
+    </div>
+</div>
+
+<script src="sidebar.js"></script>
+</body>
+</html>
+
